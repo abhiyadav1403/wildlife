@@ -1,0 +1,1823 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Wild India — Wildlife Sanctuaries, National Parks & Bird Sanctuaries</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --forest:    #1B4332;
+      --jungle:    #2D6A4F;
+      --leaf:      #52B788;
+      --sand:      #F4ECD8;
+      --earth:     #A0522D;
+      --amber:     #E9A824;
+      --sky:       #1A6EA8;
+      --white:     #FFFFFF;
+      --text-dark: #1A1A1A;
+      --text-mid:  #4A4A4A;
+      --text-muted:#7A7A7A;
+      --bg-light:  #F8F6F0;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background: var(--bg-light);
+      color: var(--text-dark);
+      line-height: 1.7;
+    }
+
+    /* ── NAV ─────────────────────────────────────────────── */
+    nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+      background: rgba(27,67,50,0.96);
+      backdrop-filter: blur(8px);
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 0 2.5rem;
+      height: 64px;
+    }
+    .nav-logo {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.4rem; color: var(--sand);
+      letter-spacing: 0.02em;
+    }
+    .nav-logo span { color: var(--leaf); }
+    .nav-links { display: flex; gap: 2rem; list-style: none; }
+    .nav-links a {
+      color: rgba(244,236,216,0.8);
+      text-decoration: none; font-size: 0.85rem;
+      letter-spacing: 0.04em; text-transform: uppercase;
+      transition: color 0.2s;
+    }
+    .nav-links a:hover { color: var(--leaf); }
+
+    /* ── HERO ─────────────────────────────────────────────── */
+    .hero {
+      min-height: 100vh;
+      background: linear-gradient(to bottom, rgba(10,30,20,0.7) 0%, rgba(27,67,50,0.4) 100%),
+                  url('https://images.unsplash.com/photo-1549366021-9f761d450615?w=1600') center/cover no-repeat;
+      display: flex; flex-direction: column;
+      justify-content: center; align-items: center;
+      text-align: center;
+      padding: 7rem 2rem 4rem;
+    }
+    .hero-eyebrow {
+      font-size: 0.75rem; font-weight: 600;
+      letter-spacing: 0.18em; text-transform: uppercase;
+      color: var(--leaf);
+      border: 1px solid var(--leaf);
+      padding: 0.35rem 1rem;
+      border-radius: 2rem; margin-bottom: 1.5rem;
+    }
+    .hero h1 {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(2.4rem, 6vw, 5rem);
+      color: var(--sand); line-height: 1.15;
+      max-width: 800px; margin-bottom: 1.25rem;
+    }
+    .hero h1 em { color: var(--leaf); font-style: normal; }
+    .hero p {
+      font-size: 1.05rem; color: rgba(244,236,216,0.8);
+      max-width: 560px; margin-bottom: 2.5rem;
+    }
+    .hero-ctas { display: flex; gap: 1rem; flex-wrap: wrap; justify-content: center; }
+    .btn-primary {
+      background: var(--leaf); color: var(--forest);
+      padding: 0.8rem 2rem; border-radius: 3rem;
+      font-weight: 600; font-size: 0.9rem;
+      text-decoration: none; transition: background 0.2s, transform 0.15s;
+      border: none; cursor: pointer;
+    }
+    .btn-primary:hover { background: #6FCF97; transform: translateY(-1px); }
+    .btn-outline {
+      border: 1.5px solid rgba(244,236,216,0.6); color: var(--sand);
+      padding: 0.8rem 2rem; border-radius: 3rem;
+      font-weight: 500; font-size: 0.9rem;
+      text-decoration: none; transition: border-color 0.2s, background 0.2s;
+      background: transparent; cursor: pointer;
+    }
+    .btn-outline:hover { border-color: var(--sand); background: rgba(244,236,216,0.08); }
+
+    /* hero stats bar */
+    .hero-stats {
+      display: flex; gap: 0; margin-top: 4rem;
+      border: 1px solid rgba(255,255,255,0.2); border-radius: 0.75rem;
+      overflow: hidden; background: rgba(0,0,0,0.35);
+      flex-wrap: wrap;
+    }
+    .hero-stat {
+      padding: 1.25rem 2.5rem; text-align: center;
+      border-right: 1px solid rgba(255,255,255,0.15);
+    }
+    .hero-stat:last-child { border-right: none; }
+    .hero-stat .num {
+      font-family: 'Playfair Display', serif;
+      font-size: 2rem; color: var(--amber);
+      display: block; line-height: 1.1;
+    }
+    .hero-stat .label { font-size: 0.75rem; color: rgba(244,236,216,0.7); letter-spacing: 0.05em; }
+
+    /* ── SECTION BASE ────────────────────────────────────── */
+    section { padding: 5rem 2rem; }
+    .container { max-width: 1180px; margin: 0 auto; }
+    .section-tag {
+      font-size: 0.7rem; font-weight: 700; letter-spacing: 0.18em;
+      text-transform: uppercase; color: var(--jungle);
+      margin-bottom: 0.5rem;
+    }
+    .section-title {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(1.8rem, 3.5vw, 2.8rem);
+      color: var(--forest); line-height: 1.2;
+      margin-bottom: 0.75rem;
+    }
+    .section-sub {
+      font-size: 1rem; color: var(--text-mid);
+      max-width: 560px; margin-bottom: 3rem;
+    }
+
+    /* ── OVERVIEW CARDS ──────────────────────────────────── */
+    .overview { background: var(--white); }
+    .overview-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 1.5rem;
+    }
+    .overview-card {
+      border-radius: 1rem;
+      overflow: hidden; border: 1px solid #E0DDD5;
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+    .overview-card:hover { transform: translateY(-4px); box-shadow: 0 12px 32px rgba(0,0,0,0.08); }
+    .card-img-wrap { height: 200px; overflow: hidden; position: relative; }
+    .card-img-wrap img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.4s; }
+    .overview-card:hover .card-img-wrap img { transform: scale(1.04); }
+    .card-badge {
+      position: absolute; top: 0.75rem; left: 0.75rem;
+      background: rgba(27,67,50,0.85); color: var(--leaf);
+      font-size: 0.7rem; font-weight: 600; letter-spacing: 0.08em;
+      padding: 0.3rem 0.75rem; border-radius: 2rem;
+    }
+    .card-body { padding: 1.25rem 1.5rem 1.5rem; }
+    .card-count {
+      font-family: 'Playfair Display', serif;
+      font-size: 2.4rem; color: var(--earth);
+      line-height: 1; margin-bottom: 0.25rem;
+    }
+    .card-title { font-weight: 600; font-size: 1.05rem; color: var(--forest); margin-bottom: 0.5rem; }
+    .card-desc { font-size: 0.88rem; color: var(--text-mid); line-height: 1.65; }
+
+    /* ── FILTER TABS ─────────────────────────────────────── */
+    .sanctuaries { background: var(--bg-light); }
+    .filter-bar {
+      display: flex; gap: 0.5rem; flex-wrap: wrap;
+      margin-bottom: 2rem;
+    }
+    .filter-btn {
+      padding: 0.5rem 1.25rem; border-radius: 2rem;
+      border: 1.5px solid #C8C5BD;
+      background: transparent; color: var(--text-mid);
+      font-size: 0.82rem; font-weight: 500; cursor: pointer;
+      transition: all 0.2s;
+    }
+    .filter-btn.active, .filter-btn:hover {
+      background: var(--forest); color: var(--sand); border-color: var(--forest);
+    }
+
+    /* ── SANCTUARY TABLE ─────────────────────────────────── */
+    .table-wrap { overflow-x: auto; border-radius: 1rem; border: 1px solid #E0DDD5; background: var(--white); }
+    table { width: 100%; border-collapse: collapse; font-size: 0.88rem; }
+    thead { background: var(--forest); color: var(--sand); }
+    thead th { padding: 1rem 1.25rem; text-align: left; font-weight: 500; font-size: 0.8rem; letter-spacing: 0.04em; white-space: nowrap; }
+    tbody tr { border-bottom: 1px solid #F0EDE5; transition: background 0.15s; }
+    tbody tr:last-child { border-bottom: none; }
+    tbody tr:hover { background: #F8F5EE; }
+    tbody td { padding: 0.85rem 1.25rem; color: var(--text-dark); vertical-align: middle; }
+    .tag {
+      display: inline-block; padding: 0.2rem 0.65rem;
+      border-radius: 2rem; font-size: 0.72rem; font-weight: 600;
+    }
+    .tag-sanctuary { background: #E8F5E9; color: #2D6A4F; }
+    .tag-national  { background: #FFF3E0; color: #A0522D; }
+    .tag-bird      { background: #E3F2FD; color: #1A6EA8; }
+    .tag-tiger     { background: #FCE4EC; color: #C62828; }
+    .visitor-bar {
+      display: flex; align-items: center; gap: 8px;
+    }
+    .bar-bg { flex: 1; height: 6px; background: #EEE; border-radius: 3px; overflow: hidden; }
+    .bar-fill { height: 100%; background: var(--leaf); border-radius: 3px; transition: width 0.6s ease; }
+
+    /* ── CATEGORY SECTIONS ──────────────────────────────── */
+    .cat-section { padding: 5rem 2rem; }
+    .cat-section.np-section  { background: #F0F7F4; }
+    .cat-section.ws-section  { background: #FBF8F2; }
+    .cat-section.bs-section  { background: #EEF4FB; }
+    .cat-section.tr-section  { background: #FDF3F0; }
+
+    .cat-header { display: flex; align-items: flex-end; justify-content: space-between; flex-wrap: wrap; gap: 1rem; margin-bottom: 2.5rem; }
+    .cat-count-pill {
+      display: inline-flex; align-items: center; gap: 0.5rem;
+      padding: 0.45rem 1.1rem; border-radius: 2rem;
+      font-size: 0.8rem; font-weight: 700; letter-spacing: 0.04em;
+    }
+    .np-pill { background: #C8E6C9; color: #1B5E20; }
+    .ws-pill { background: #F9E4C8; color: #7B3F00; }
+    .bs-pill { background: #BBDEFB; color: #0D3B6E; }
+    .tr-pill { background: #FFCDD2; color: #7F0000; }
+
+    .park-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
+      gap: 1.25rem;
+    }
+    .park-card {
+      background: var(--white); border-radius: 1rem;
+      border: 1px solid #E4E1D9; overflow: hidden;
+      transition: transform 0.2s, box-shadow 0.2s;
+      display: flex; flex-direction: column;
+    }
+    .park-card:hover { transform: translateY(-3px); box-shadow: 0 10px 28px rgba(0,0,0,0.09); }
+    .park-card-top {
+      padding: 1.1rem 1.25rem 0.75rem;
+      display: flex; align-items: flex-start; justify-content: space-between; gap: 0.5rem;
+    }
+    .park-card-icon {
+      width: 42px; height: 42px; min-width: 42px; border-radius: 0.6rem;
+      display: flex; align-items: center; justify-content: center; font-size: 1.3rem;
+    }
+    .np-icon { background: #E8F5E9; }
+    .ws-icon { background: #FFF3E0; }
+    .bs-icon { background: #E3F2FD; }
+    .tr-icon { background: #FCE4EC; }
+    .park-card-est {
+      font-size: 0.7rem; color: var(--text-muted);
+      background: var(--bg-light); padding: 0.2rem 0.6rem;
+      border-radius: 2rem; white-space: nowrap;
+    }
+    .park-card-body { padding: 0 1.25rem 1.25rem; flex: 1; display: flex; flex-direction: column; }
+    .park-card-name { font-weight: 700; font-size: 0.97rem; color: var(--forest); margin-bottom: 0.2rem; line-height: 1.35; }
+    .park-card-state { font-size: 0.75rem; color: var(--text-muted); margin-bottom: 0.75rem; }
+    .park-card-desc { font-size: 0.82rem; color: var(--text-mid); line-height: 1.6; margin-bottom: 1rem; flex: 1; }
+    .park-card-meta {
+      display: grid; grid-template-columns: 1fr 1fr;
+      gap: 0.5rem; border-top: 1px solid #F0EDE5;
+      padding-top: 0.85rem; margin-top: auto;
+    }
+    .meta-item { display: flex; flex-direction: column; gap: 1px; }
+    .meta-label { font-size: 0.65rem; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.05em; }
+    .meta-value { font-size: 0.82rem; font-weight: 600; color: var(--text-dark); }
+    .meta-value.green { color: #2D6A4F; }
+    .meta-value.blue  { color: #1A6EA8; }
+    .meta-value.red   { color: #B71C1C; }
+    .park-card-species { display: flex; flex-wrap: wrap; gap: 0.35rem; margin-bottom: 0.85rem; }
+    .species-chip {
+      font-size: 0.68rem; padding: 0.18rem 0.55rem;
+      border-radius: 2rem; background: var(--bg-light);
+      color: var(--text-mid); border: 1px solid #E4E1D9;
+    }
+    .badge-unesco {
+      display: inline-block; font-size: 0.65rem; font-weight: 700;
+      padding: 0.15rem 0.5rem; border-radius: 2rem;
+      background: #FFF8E1; color: #E65100;
+      border: 1px solid #FFCC80; margin-left: 4px; vertical-align: middle;
+    }
+    .show-more-wrap { text-align: center; margin-top: 2rem; }
+    .show-more-btn {
+      padding: 0.65rem 2rem; border-radius: 2rem;
+      border: 1.5px solid currentColor;
+      background: transparent; font-family: 'Inter', sans-serif;
+      font-size: 0.85rem; font-weight: 600; cursor: pointer;
+      transition: background 0.2s, color 0.2s;
+    }
+    .np-btn { color: #2D6A4F; } .np-btn:hover { background: #2D6A4F; color: white; }
+    .ws-btn { color: #A0522D; } .ws-btn:hover { background: #A0522D; color: white; }
+    .bs-btn { color: #1A6EA8; } .bs-btn:hover { background: #1A6EA8; color: white; }
+    .tr-btn { color: #B71C1C; } .tr-btn:hover { background: #B71C1C; color: white; }
+    .hidden-card { display: none; }
+    .hidden-card.visible { display: flex; }
+    .cat-divider { height: 4px; width: 48px; border-radius: 2px; margin-bottom: 0.6rem; }
+    .np-divider { background: #2D6A4F; }
+    .ws-divider { background: #A0522D; }
+    .bs-divider { background: #1A6EA8; }
+    .tr-divider { background: #B71C1C; }
+
+    /* ── STATES MAP SECTION ──────────────────────────────── */
+    .states-section { background: var(--forest); color: var(--sand); }
+    .states-section .section-title { color: var(--sand); }
+    .states-section .section-sub { color: rgba(244,236,216,0.7); }
+    .states-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+      gap: 1rem;
+    }
+    .state-card {
+      background: rgba(255,255,255,0.07); border: 1px solid rgba(255,255,255,0.12);
+      border-radius: 0.75rem; padding: 1.1rem 1.25rem;
+      cursor: pointer; transition: background 0.2s, border-color 0.2s;
+    }
+    .state-card:hover { background: rgba(255,255,255,0.13); border-color: var(--leaf); }
+    .state-card .s-name { font-weight: 600; font-size: 0.95rem; margin-bottom: 0.35rem; color: var(--sand); }
+    .state-card .s-counts { font-size: 0.78rem; color: rgba(244,236,216,0.65); }
+    .state-card .s-visits { font-size: 0.82rem; color: var(--leaf); margin-top: 0.25rem; font-weight: 500; }
+
+    /* ── VISITOR CHART ───────────────────────────────────── */
+    .visitor-section { background: var(--white); }
+    .chart-area {
+      background: var(--bg-light); border-radius: 1rem;
+      padding: 2rem; border: 1px solid #E0DDD5;
+    }
+    .chart-bars {
+      display: flex; align-items: flex-end;
+      gap: 0.75rem; height: 220px; margin-bottom: 0.75rem;
+    }
+    .chart-col { flex: 1; display: flex; flex-direction: column; align-items: center; gap: 6px; }
+    .chart-bar {
+      width: 100%; border-radius: 0.4rem 0.4rem 0 0;
+      background: var(--jungle); transition: height 0.6s ease, background 0.2s;
+      min-height: 4px; cursor: pointer;
+    }
+    .chart-bar:hover { background: var(--leaf); }
+    .chart-bar.domestic { background: var(--jungle); }
+    .chart-bar.foreign  { background: var(--sky); }
+    .chart-label { font-size: 0.72rem; color: var(--text-muted); text-align: center; }
+    .chart-val { font-size: 0.7rem; color: var(--text-mid); text-align: center; }
+    .chart-legend { display: flex; gap: 1.5rem; margin-top: 1rem; flex-wrap: wrap; }
+    .legend-item { display: flex; align-items: center; gap: 6px; font-size: 0.8rem; color: var(--text-mid); }
+    .legend-dot { width: 10px; height: 10px; border-radius: 50%; }
+
+    /* ── SPOTLIGHT ───────────────────────────────────────── */
+    .spotlight { background: var(--sand); }
+    .spotlight-grid {
+      display: grid; grid-template-columns: 1fr 1fr;
+      gap: 2rem; align-items: center;
+    }
+    .spotlight-img {
+      border-radius: 1rem; overflow: hidden; height: 400px;
+    }
+    .spotlight-img img { width: 100%; height: 100%; object-fit: cover; }
+    .spotlight-text .section-title { font-size: 2rem; }
+    .spotlight-text p { color: var(--text-mid); margin-bottom: 1.25rem; }
+    .fact-row { display: flex; gap: 2rem; margin-top: 1.5rem; }
+    .fact { text-align: center; }
+    .fact .num {
+      font-family: 'Playfair Display', serif; font-size: 1.8rem;
+      color: var(--earth); display: block;
+    }
+    .fact .lbl { font-size: 0.75rem; color: var(--text-muted); letter-spacing: 0.05em; }
+
+    /* ── FOOTER ──────────────────────────────────────────── */
+    footer {
+      background: #0D2318; color: rgba(244,236,216,0.6);
+      text-align: center; padding: 2.5rem 2rem;
+      font-size: 0.82rem;
+    }
+    footer strong { color: var(--leaf); }
+
+    /* ── SEARCH ──────────────────────────────────────────── */
+    .search-wrap { display: flex; gap: 0.75rem; margin-bottom: 1.5rem; flex-wrap: wrap; }
+    .search-wrap input {
+      flex: 1; min-width: 200px;
+      padding: 0.65rem 1.1rem; border-radius: 2rem;
+      border: 1.5px solid #C8C5BD;
+      background: var(--white); font-size: 0.88rem; font-family: inherit;
+      outline: none; transition: border-color 0.2s;
+    }
+    .search-wrap input:focus { border-color: var(--jungle); }
+    .search-wrap select {
+      padding: 0.65rem 1.1rem; border-radius: 2rem;
+      border: 1.5px solid #C8C5BD; background: var(--white);
+      font-size: 0.88rem; font-family: inherit; cursor: pointer;
+      outline: none;
+    }
+
+    /* ── RESPONSIVE ──────────────────────────────────────── */
+    @media (max-width: 768px) {
+      .spotlight-grid { grid-template-columns: 1fr; }
+      .hero-stat { padding: 1rem 1.5rem; }
+      .hero h1 { font-size: 2.2rem; }
+      nav { padding: 0 1.25rem; }
+      .nav-links { display: none; }
+    }
+
+    /* ── COUNTER ANIMATION ──────────────────────────────── */
+    .count-up { transition: all 0.3s; }
+
+    /* ── REGISTRATION SECTION ────────────────────────────── */
+    .register-section {
+      background: linear-gradient(135deg, #0D2318 0%, #1B4332 50%, #2D6A4F 100%);
+      padding: 5rem 2rem;
+      position: relative; overflow: hidden;
+    }
+    .register-section::before {
+      content: ""; position: absolute; inset: 0;
+      background: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%2352B788' fill-opacity='0.04'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+      pointer-events: none;
+    }
+    .register-inner {
+      max-width: 900px; margin: 0 auto;
+      display: grid; grid-template-columns: 1fr 1.4fr;
+      gap: 4rem; align-items: start; position: relative;
+    }
+    .register-info .section-tag { color: var(--leaf); }
+    .register-info .section-title { color: var(--sand); margin-bottom: 1rem; }
+    .register-info p { color: rgba(244,236,216,0.7); font-size: 0.95rem; line-height: 1.75; margin-bottom: 1.5rem; }
+    .register-perks { list-style: none; display: flex; flex-direction: column; gap: 0.75rem; }
+    .register-perks li {
+      display: flex; align-items: flex-start; gap: 0.75rem;
+      color: rgba(244,236,216,0.8); font-size: 0.88rem;
+    }
+    .perk-icon {
+      width: 22px; height: 22px; min-width: 22px;
+      background: rgba(82,183,136,0.2); border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      color: var(--leaf); font-size: 0.75rem; margin-top: 2px;
+    }
+
+    /* Form card */
+    .reg-card {
+      background: var(--white); border-radius: 1.25rem;
+      padding: 2.25rem 2rem; box-shadow: 0 24px 60px rgba(0,0,0,0.25);
+    }
+    .reg-card h3 {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.4rem; color: var(--forest);
+      margin-bottom: 0.25rem;
+    }
+    .reg-card .reg-subtitle {
+      font-size: 0.82rem; color: var(--text-muted); margin-bottom: 1.75rem;
+    }
+
+    /* Form fields */
+    .field-group { display: flex; flex-direction: column; gap: 1.1rem; }
+    .field { display: flex; flex-direction: column; gap: 0.4rem; }
+    .field label {
+      font-size: 0.78rem; font-weight: 600;
+      color: var(--forest); letter-spacing: 0.04em; text-transform: uppercase;
+    }
+    .field label .req { color: var(--earth); margin-left: 2px; }
+    .field input, .field textarea, .field select {
+      padding: 0.72rem 1rem;
+      border: 1.5px solid #D8D5CC;
+      border-radius: 0.6rem;
+      font-family: 'Inter', sans-serif;
+      font-size: 0.9rem; color: var(--text-dark);
+      background: var(--white);
+      outline: none;
+      transition: border-color 0.2s, box-shadow 0.2s;
+      width: 100%;
+    }
+    .field input:focus, .field textarea:focus, .field select:focus {
+      border-color: var(--jungle);
+      box-shadow: 0 0 0 3px rgba(45,106,79,0.12);
+    }
+    .field input.error, .field textarea.error, .field select.error {
+      border-color: #C0392B;
+      box-shadow: 0 0 0 3px rgba(192,57,43,0.1);
+    }
+    .field .err-msg {
+      font-size: 0.75rem; color: #C0392B;
+      display: none; margin-top: 2px;
+    }
+    .field .err-msg.show { display: block; }
+    .field textarea { resize: vertical; min-height: 80px; }
+    .field select { cursor: pointer; }
+
+    /* Two-col row */
+    .field-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+
+    /* Checkbox group */
+    .check-group { display: flex; flex-direction: column; gap: 0.55rem; margin-top: 0.1rem; }
+    .check-item { display: flex; align-items: center; gap: 0.65rem; cursor: pointer; }
+    .check-item input[type="checkbox"] {
+      width: 16px; height: 16px; min-width: 16px;
+      accent-color: var(--jungle); cursor: pointer;
+      border: none; box-shadow: none; padding: 0;
+    }
+    .check-item span { font-size: 0.87rem; color: var(--text-mid); }
+
+    /* Submit button */
+    .reg-submit {
+      width: 100%; padding: 0.9rem;
+      background: var(--forest); color: var(--sand);
+      border: none; border-radius: 0.6rem;
+      font-family: 'Inter', sans-serif;
+      font-size: 0.95rem; font-weight: 600;
+      cursor: pointer; margin-top: 0.5rem;
+      transition: background 0.2s, transform 0.15s;
+      letter-spacing: 0.02em;
+    }
+    .reg-submit:hover { background: var(--jungle); transform: translateY(-1px); }
+    .reg-submit:active { transform: translateY(0); }
+    .reg-submit:disabled { background: #A0B0A8; cursor: not-allowed; transform: none; }
+
+    /* Success state */
+    .reg-success {
+      display: none; text-align: center;
+      padding: 2rem 1rem;
+    }
+    .reg-success .success-icon {
+      width: 64px; height: 64px; border-radius: 50%;
+      background: #E8F5E9; display: flex; align-items: center;
+      justify-content: center; font-size: 2rem;
+      margin: 0 auto 1.25rem;
+    }
+    .reg-success h3 {
+      font-family: 'Playfair Display', serif;
+      color: var(--forest); margin-bottom: 0.5rem;
+    }
+    .reg-success p { color: var(--text-mid); font-size: 0.9rem; }
+    .reg-success .ticket {
+      margin: 1.5rem auto 0; max-width: 320px;
+      background: var(--bg-light); border-radius: 0.75rem;
+      padding: 1.1rem 1.25rem; border: 1px dashed #C8C5BD;
+      text-align: left;
+    }
+    .reg-success .ticket-row { display: flex; justify-content: space-between; font-size: 0.82rem; padding: 0.3rem 0; border-bottom: 1px solid #EEEDE8; }
+    .reg-success .ticket-row:last-child { border-bottom: none; }
+    .reg-success .ticket-row .tk { color: var(--text-muted); }
+    .reg-success .ticket-row .tv { color: var(--forest); font-weight: 600; }
+
+    /* Registered entries list */
+    .entries-section { background: var(--bg-light); padding: 3.5rem 2rem; }
+    .entries-section .container { max-width: 900px; }
+    #entriesTable { display: none; }
+    .entries-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 1rem; margin-top: 1.5rem; }
+    .entry-card {
+      background: var(--white); border-radius: 0.85rem;
+      border: 1px solid #E5E2DA; padding: 1.1rem 1.25rem;
+      animation: fadeSlide 0.35s ease;
+    }
+    @keyframes fadeSlide { from { opacity:0; transform:translateY(8px); } to { opacity:1; transform:none; } }
+    .entry-card .e-name { font-weight: 600; font-size: 0.95rem; color: var(--forest); margin-bottom: 0.2rem; }
+    .entry-card .e-info { font-size: 0.78rem; color: var(--text-muted); margin-bottom: 0.5rem; }
+    .entry-card .e-badge {
+      display: inline-block; font-size: 0.7rem; font-weight: 600;
+      padding: 0.2rem 0.6rem; border-radius: 2rem;
+    }
+
+    @media (max-width: 768px) {
+      .register-inner { grid-template-columns: 1fr; gap: 2rem; }
+      .field-row { grid-template-columns: 1fr; }
+    }
+
+    /* ── MODAL ──────────────────────────────────────────── */
+    .modal-overlay {
+      display: none; position: fixed; inset: 0;
+      background: rgba(0,0,0,0.55); z-index: 200;
+      align-items: center; justify-content: center;
+      padding: 1rem;
+    }
+    .modal-overlay.open { display: flex; }
+    .modal {
+      background: var(--white); border-radius: 1.2rem;
+      padding: 2rem; max-width: 520px; width: 100%;
+      max-height: 90vh; overflow-y: auto; position: relative;
+    }
+    .modal-close {
+      position: absolute; top: 1rem; right: 1rem;
+      background: none; border: none; font-size: 1.4rem;
+      cursor: pointer; color: var(--text-muted);
+    }
+    .modal h2 {
+      font-family: 'Playfair Display', serif;
+      color: var(--forest); font-size: 1.5rem; margin-bottom: 1rem;
+    }
+    .modal-detail { margin-bottom: 0.75rem; font-size: 0.9rem; color: var(--text-mid); }
+    .modal-detail strong { color: var(--text-dark); }
+  </style>
+</head>
+<body>
+
+<!-- ── NAVIGATION ───────────────────────────────────── -->
+<nav>
+  <div class="nav-logo">Wild<span>India</span></div>
+  <ul class="nav-links">
+    <li><a href="#overview">Overview</a></li>
+    <li><a href="#sanctuaries">Sanctuaries</a></li>
+    <li><a href="#states">By State</a></li>
+    <li><a href="#visitors">Visitor Stats</a></li>
+    <li><a href="#spotlight">Spotlight</a></li>
+    <li><a href="#register" style="color:var(--leaf);font-weight:600;">Register</a></li>
+  </ul>
+</nav>
+
+<!-- ── HERO ─────────────────────────────────────────── -->
+<section class="hero" id="home">
+  <div class="hero-eyebrow">Government of India — Ministry of Tourism</div>
+  <h1>Discover the <em>Wild Heart</em> of India</h1>
+  <p>Explore India's vast network of wildlife sanctuaries, national parks and bird sanctuaries — home to the richest biodiversity on Earth.</p>
+  <div class="hero-ctas">
+    <a href="#sanctuaries" class="btn-primary">Explore Sanctuaries</a>
+    <a href="#visitors" class="btn-outline">Visitor Statistics</a>
+  </div>
+  <div class="hero-stats">
+    <div class="hero-stat">
+      <span class="num count-up" data-target="573">0</span>
+      <span class="label">Wildlife Sanctuaries</span>
+    </div>
+    <div class="hero-stat">
+      <span class="num count-up" data-target="106">0</span>
+      <span class="label">National Parks</span>
+    </div>
+    <div class="hero-stat">
+      <span class="num count-up" data-target="50">0</span>
+      <span class="label">Tiger Reserves</span>
+    </div>
+    <div class="hero-stat">
+      <span class="num count-up" data-target="498">0</span>
+      <span class="label">Bird Sanctuaries</span>
+    </div>
+  </div>
+</section>
+
+<!-- ── OVERVIEW CARDS ────────────────────────────────── -->
+<section class="overview" id="overview">
+  <div class="container">
+    <div class="section-tag">What's Protected</div>
+    <h2 class="section-title">India's Protected Area Network</h2>
+    <p class="section-sub">A unified network covering over 1,65,000 sq km of India's ecologically sensitive terrain.</p>
+    <div class="overview-grid">
+      <div class="overview-card">
+        <div class="card-img-wrap">
+          <img src="https://images.unsplash.com/photo-1561037404-61cd46aa615b?w=600" alt="Wildlife Sanctuary" loading="lazy" />
+          <span class="card-badge">Largest Category</span>
+        </div>
+        <div class="card-body">
+          <div class="card-count">573</div>
+          <div class="card-title">Wildlife Sanctuaries</div>
+          <p class="card-desc">Spread across every state and union territory, these protected areas conserve threatened species in their natural habitats with limited human activity.</p>
+        </div>
+      </div>
+      <div class="overview-card">
+        <div class="card-img-wrap">
+          <img src="https://images.unsplash.com/photo-1500463959177-e0869687df26?w=600" alt="National Park" loading="lazy" />
+          <span class="card-badge">Highest Protection</span>
+        </div>
+        <div class="card-body">
+          <div class="card-count">106</div>
+          <div class="card-title">National Parks</div>
+          <p class="card-desc">Strictly protected zones where no human habitation is allowed. Home to iconic fauna including Bengal tigers, Asiatic lions and one-horned rhinos.</p>
+        </div>
+      </div>
+      <div class="overview-card">
+        <div class="card-img-wrap">
+          <img src="https://images.unsplash.com/photo-1444464666168-49d633b86797?w=600" alt="Bird Sanctuary" loading="lazy" />
+          <span class="card-badge">Avian Haven</span>
+        </div>
+        <div class="card-body">
+          <div class="card-count">498</div>
+          <div class="card-title">Bird Sanctuaries</div>
+          <p class="card-desc">India hosts over 1,300 bird species. Designated bird sanctuaries protect critical breeding, feeding and migratory stopover sites across the subcontinent.</p>
+        </div>
+      </div>
+      <div class="overview-card">
+        <div class="card-img-wrap">
+          <img src="https://images.unsplash.com/photo-1602491453631-e2a5ad90a131?w=600" alt="Tiger Reserve" loading="lazy" />
+          <span class="card-badge">Project Tiger</span>
+        </div>
+        <div class="card-body">
+          <div class="card-count">50</div>
+          <div class="card-title">Tiger Reserves</div>
+          <p class="card-desc">Managed under Project Tiger since 1973, India now holds over 75% of the world's wild tiger population across 50 dedicated reserves.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── SANCTUARIES TABLE ──────────────────────────────── -->
+<section class="sanctuaries" id="sanctuaries">
+  <div class="container">
+    <div class="section-tag">Explore All</div>
+    <h2 class="section-title">Major Sanctuaries & Parks</h2>
+    <p class="section-sub">Browse, search and filter India's most visited protected areas.</p>
+
+    <div class="search-wrap">
+      <input type="text" id="searchInput" placeholder="Search by name or state…" />
+      <select id="typeFilter">
+        <option value="">All Types</option>
+        <option value="National Park">National Park</option>
+        <option value="Wildlife Sanctuary">Wildlife Sanctuary</option>
+        <option value="Bird Sanctuary">Bird Sanctuary</option>
+        <option value="Tiger Reserve">Tiger Reserve</option>
+      </select>
+      <select id="stateFilter">
+        <option value="">All States</option>
+      </select>
+    </div>
+
+    <div class="filter-bar" id="filterBar">
+      <button class="filter-btn active" data-filter="all">All</button>
+      <button class="filter-btn" data-filter="National Park">National Parks</button>
+      <button class="filter-btn" data-filter="Wildlife Sanctuary">Wildlife Sanctuaries</button>
+      <button class="filter-btn" data-filter="Bird Sanctuary">Bird Sanctuaries</button>
+      <button class="filter-btn" data-filter="Tiger Reserve">Tiger Reserves</button>
+    </div>
+
+    <div class="table-wrap">
+      <table id="sanctuaryTable">
+        <thead>
+          <tr>
+            <th>#</th>
+            <th>Name</th>
+            <th>State</th>
+            <th>Type</th>
+            <th>Area (sq km)</th>
+            <th>Key Species</th>
+            <th>Annual Visitors</th>
+            <th>Best Season</th>
+          </tr>
+        </thead>
+        <tbody id="tableBody"></tbody>
+      </table>
+    </div>
+    <p id="resultCount" style="margin-top:1rem; font-size:0.82rem; color:var(--text-muted);"></p>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════════════════════
+     NATIONAL PARKS SECTION
+     ══════════════════════════════════════════════════════ -->
+<section class="cat-section np-section" id="national-parks">
+  <div class="container">
+    <div class="cat-header">
+      <div>
+        <div class="cat-divider np-divider"></div>
+        <div class="section-tag">Category 1</div>
+        <h2 class="section-title" style="color:#1B5E20;">National Parks of India</h2>
+        <p class="section-sub">Strictly protected ecosystems with no permanent human habitation — the gold standard of Indian conservation.</p>
+      </div>
+      <span class="cat-count-pill np-pill">106 National Parks across India</span>
+    </div>
+    <div class="park-grid" id="npGrid"></div>
+    <div class="show-more-wrap">
+      <button class="show-more-btn np-btn" id="npToggle" onclick="toggleMore('np')">Show more national parks ↓</button>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════════════════════
+     WILDLIFE SANCTUARIES SECTION
+     ══════════════════════════════════════════════════════ -->
+<section class="cat-section ws-section" id="wildlife-sanctuaries">
+  <div class="container">
+    <div class="cat-header">
+      <div>
+        <div class="cat-divider ws-divider"></div>
+        <div class="section-tag">Category 2</div>
+        <h2 class="section-title" style="color:#7B3F00;">Wildlife Sanctuaries of India</h2>
+        <p class="section-sub">Buffer zones where limited human activity is permitted while protecting India's most vulnerable species and habitats.</p>
+      </div>
+      <span class="cat-count-pill ws-pill">573 Wildlife Sanctuaries across India</span>
+    </div>
+    <div class="park-grid" id="wsGrid"></div>
+    <div class="show-more-wrap">
+      <button class="show-more-btn ws-btn" id="wsToggle" onclick="toggleMore('ws')">Show more wildlife sanctuaries ↓</button>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════════════════════
+     BIRD SANCTUARIES SECTION
+     ══════════════════════════════════════════════════════ -->
+<section class="cat-section bs-section" id="bird-sanctuaries">
+  <div class="container">
+    <div class="cat-header">
+      <div>
+        <div class="cat-divider bs-divider"></div>
+        <div class="section-tag">Category 3</div>
+        <h2 class="section-title" style="color:#0D3B6E;">Bird Sanctuaries of India</h2>
+        <p class="section-sub">Critical havens for India's 1,300+ bird species — resident breeders, seasonal migrants and rare winter visitors from across Eurasia.</p>
+      </div>
+      <span class="cat-count-pill bs-pill">498 Bird Sanctuaries across India</span>
+    </div>
+    <div class="park-grid" id="bsGrid"></div>
+    <div class="show-more-wrap">
+      <button class="show-more-btn bs-btn" id="bsToggle" onclick="toggleMore('bs')">Show more bird sanctuaries ↓</button>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════════════════════
+     TIGER RESERVES SECTION
+     ══════════════════════════════════════════════════════ -->
+<section class="cat-section tr-section" id="tiger-reserves">
+  <div class="container">
+    <div class="cat-header">
+      <div>
+        <div class="cat-divider tr-divider"></div>
+        <div class="section-tag">Category 4</div>
+        <h2 class="section-title" style="color:#7F0000;">Tiger Reserves of India</h2>
+        <p class="section-sub">Managed under Project Tiger since 1973, these reserves have brought India's wild tiger population from 1,800 to over 3,600 today.</p>
+      </div>
+      <span class="cat-count-pill tr-pill">50 Tiger Reserves across India</span>
+    </div>
+    <div class="park-grid" id="trGrid"></div>
+    <div class="show-more-wrap">
+      <button class="show-more-btn tr-btn" id="trToggle" onclick="toggleMore('tr')">Show more tiger reserves ↓</button>
+    </div>
+  </div>
+</section>
+
+<!-- ── STATES SECTION ─────────────────────────────────── -->
+<section class="states-section" id="states">
+  <div class="container">
+    <div class="section-tag" style="color:var(--leaf);">State-wise Breakdown</div>
+    <h2 class="section-title">Protected Areas by State</h2>
+    <p class="section-sub">Click a state to filter the sanctuary table above.</p>
+    <div class="states-grid" id="statesGrid"></div>
+  </div>
+</section>
+
+<!-- ── VISITOR CHART ──────────────────────────────────── -->
+<section class="visitor-section" id="visitors">
+  <div class="container">
+    <div class="section-tag">Tourism Data</div>
+    <h2 class="section-title">Annual Visitor Statistics</h2>
+    <p class="section-sub">Total domestic and foreign tourist footfall across India's national parks and wildlife sanctuaries (2015–2024).</p>
+    <div class="chart-area">
+      <div class="chart-bars" id="chartBars"></div>
+      <div id="chartLabels" style="display:flex; gap:0.75rem;"></div>
+      <div class="chart-legend">
+        <div class="legend-item"><span class="legend-dot" style="background:var(--jungle);"></span> Domestic tourists</div>
+        <div class="legend-item"><span class="legend-dot" style="background:var(--sky);"></span> Foreign tourists</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── SPOTLIGHT ──────────────────────────────────────── -->
+<section class="spotlight" id="spotlight">
+  <div class="container">
+    <div class="spotlight-grid">
+      <div class="spotlight-img">
+        <img src="https://images.unsplash.com/photo-1591225792804-5e03c0e6d61b?w=700" alt="Jim Corbett National Park" loading="lazy" />
+      </div>
+      <div class="spotlight-text">
+        <div class="section-tag">Park Spotlight</div>
+        <h2 class="section-title">Jim Corbett National Park</h2>
+        <p>Established in 1936 as Hailey National Park, Corbett is India's oldest and most prestigious national park. Nestled in the Himalayan foothills of Uttarakhand, it spans 520 sq km of dense sal forests, grasslands and the Ramganga river basin.</p>
+        <p>Corbett has recorded India's highest tiger density and is consistently the most visited national park, drawing over 6 lakh tourists annually — a model for sustainable wildlife tourism.</p>
+        <div class="fact-row">
+          <div class="fact"><span class="num">520</span><span class="lbl">sq km area</span></div>
+          <div class="fact"><span class="num">260+</span><span class="lbl">tigers</span></div>
+          <div class="fact"><span class="num">6 L+</span><span class="lbl">annual visitors</span></div>
+          <div class="fact"><span class="num">1936</span><span class="lbl">established</span></div>
+        </div>
+        <div style="margin-top:1.75rem;">
+          <a href="#sanctuaries" class="btn-primary">View All Parks</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── REGISTRATION SECTION ──────────────────────────────── -->
+<section class="register-section" id="register">
+  <div class="register-inner">
+
+    <!-- Left info panel -->
+    <div class="register-info">
+      <div class="section-tag">Tourist Registration</div>
+      <h2 class="section-title">Plan Your Wildlife Visit</h2>
+      <p>Register your interest to receive permit information, safari slot updates, and curated wildlife guides for your chosen sanctuary or national park across India.</p>
+      <ul class="register-perks">
+        <li>
+          <span class="perk-icon">✓</span>
+          <span>Priority safari permit notifications for tiger reserves</span>
+        </li>
+        <li>
+          <span class="perk-icon">✓</span>
+          <span>Seasonal wildlife calendars and best sighting windows</span>
+        </li>
+        <li>
+          <span class="perk-icon">✓</span>
+          <span>Eco-lodge and forest rest house availability alerts</span>
+        </li>
+        <li>
+          <span class="perk-icon">✓</span>
+          <span>Certified naturalist and guide referrals</span>
+        </li>
+        <li>
+          <span class="perk-icon">✓</span>
+          <span>Updates on new sanctuary openings and conservation events</span>
+        </li>
+      </ul>
+    </div>
+
+    <!-- Right form card -->
+    <div class="reg-card">
+      <h3>Visitor Registration</h3>
+      <p class="reg-subtitle">All fields marked <span style="color:var(--earth);">*</span> are required.</p>
+
+      <!-- FORM -->
+      <div id="regForm">
+        <div class="field-group">
+
+          <!-- Name row -->
+          <div class="field-row">
+            <div class="field">
+              <label>First Name <span class="req">*</span></label>
+              <input type="text" id="firstName" placeholder="Riya" autocomplete="given-name" />
+              <span class="err-msg" id="firstNameErr">Please enter your first name.</span>
+            </div>
+            <div class="field">
+              <label>Last Name <span class="req">*</span></label>
+              <input type="text" id="lastName" placeholder="Sharma" autocomplete="family-name" />
+              <span class="err-msg" id="lastNameErr">Please enter your last name.</span>
+            </div>
+          </div>
+
+          <!-- Email -->
+          <div class="field">
+            <label>Email Address <span class="req">*</span></label>
+            <input type="email" id="regEmail" placeholder="riya@example.com" autocomplete="email" />
+            <span class="err-msg" id="emailErr">Please enter a valid email address.</span>
+          </div>
+
+          <!-- Phone -->
+          <div class="field">
+            <label>Mobile Number <span class="req">*</span></label>
+            <input type="tel" id="regPhone" placeholder="+91 98765 43210" autocomplete="tel" maxlength="15" />
+            <span class="err-msg" id="phoneErr">Please enter a valid 10-digit mobile number.</span>
+          </div>
+
+          <!-- Address -->
+          <div class="field">
+            <label>Home Address <span class="req">*</span></label>
+            <textarea id="regAddress" placeholder="Flat No., Street, City, State, PIN code" rows="3" autocomplete="street-address"></textarea>
+            <span class="err-msg" id="addressErr">Please enter your address.</span>
+          </div>
+
+          <!-- State of residence -->
+          <div class="field-row">
+            <div class="field">
+              <label>State <span class="req">*</span></label>
+              <select id="regState">
+                <option value="">Select state</option>
+                <option>Andhra Pradesh</option><option>Arunachal Pradesh</option><option>Assam</option>
+                <option>Bihar</option><option>Chhattisgarh</option><option>Goa</option>
+                <option>Gujarat</option><option>Haryana</option><option>Himachal Pradesh</option>
+                <option>Jharkhand</option><option>Karnataka</option><option>Kerala</option>
+                <option>Madhya Pradesh</option><option>Maharashtra</option><option>Manipur</option>
+                <option>Meghalaya</option><option>Mizoram</option><option>Nagaland</option>
+                <option>Odisha</option><option>Punjab</option><option>Rajasthan</option>
+                <option>Sikkim</option><option>Tamil Nadu</option><option>Telangana</option>
+                <option>Tripura</option><option>Uttar Pradesh</option><option>Uttarakhand</option>
+                <option>West Bengal</option><option>Delhi (NCT)</option><option>Other / Foreign</option>
+              </select>
+              <span class="err-msg" id="stateResErr">Please select your state.</span>
+            </div>
+            <div class="field">
+              <label>Nationality <span class="req">*</span></label>
+              <select id="regNationality">
+                <option value="">Select</option>
+                <option value="Indian">Indian</option>
+                <option value="Foreign">Foreign National</option>
+                <option value="NRI">NRI / OCI</option>
+              </select>
+              <span class="err-msg" id="nationalityErr">Please select nationality.</span>
+            </div>
+          </div>
+
+          <!-- Destination option -->
+          <div class="field">
+            <label>Preferred Destination <span class="req">*</span></label>
+            <select id="regDestination">
+              <option value="">— Select a park or sanctuary —</option>
+              <optgroup label="🐯 Tiger Reserves">
+                <option>Jim Corbett National Park, Uttarakhand</option>
+                <option>Ranthambore National Park, Rajasthan</option>
+                <option>Kanha National Park, Madhya Pradesh</option>
+                <option>Bandhavgarh National Park, Madhya Pradesh</option>
+                <option>Tadoba Andhari Tiger Reserve, Maharashtra</option>
+                <option>Nagarhole National Park, Karnataka</option>
+                <option>Pench Tiger Reserve, Madhya Pradesh</option>
+                <option>Sariska Tiger Reserve, Rajasthan</option>
+                <option>Pilibhit Tiger Reserve, Uttar Pradesh</option>
+              </optgroup>
+              <optgroup label="🦁 National Parks">
+                <option>Kaziranga National Park, Assam</option>
+                <option>Sundarbans National Park, West Bengal</option>
+                <option>Gir National Park, Gujarat</option>
+                <option>Manas National Park, Assam</option>
+                <option>Valley of Flowers, Uttarakhand</option>
+                <option>Great Himalayan National Park, Himachal Pradesh</option>
+                <option>Simlipal National Park, Odisha</option>
+                <option>Satpura National Park, Madhya Pradesh</option>
+                <option>Bannerghatta National Park, Karnataka</option>
+              </optgroup>
+              <optgroup label="🐘 Wildlife Sanctuaries">
+                <option>Periyar Wildlife Sanctuary, Kerala</option>
+                <option>Dandeli Wildlife Sanctuary, Karnataka</option>
+                <option>Other Wildlife Sanctuary</option>
+              </optgroup>
+              <optgroup label="🐦 Bird Sanctuaries">
+                <option>Bharatpur Bird Sanctuary, Rajasthan</option>
+                <option>Chilika Lake Bird Sanctuary, Odisha</option>
+                <option>Point Calimere Wildlife Sanctuary, Tamil Nadu</option>
+                <option>Keoladeo Ghana Bird Sanctuary, Rajasthan</option>
+                <option>Other Bird Sanctuary</option>
+              </optgroup>
+            </select>
+            <span class="err-msg" id="destinationErr">Please select a destination.</span>
+          </div>
+
+          <!-- Visit type & group size -->
+          <div class="field-row">
+            <div class="field">
+              <label>Visit Type <span class="req">*</span></label>
+              <select id="regVisitType">
+                <option value="">Select</option>
+                <option value="Solo">Solo</option>
+                <option value="Couple">Couple</option>
+                <option value="Family">Family</option>
+                <option value="Group">Group / Friends</option>
+                <option value="School">School / Educational</option>
+                <option value="Corporate">Corporate / Team</option>
+                <option value="Research">Research / Study</option>
+              </select>
+              <span class="err-msg" id="visitTypeErr">Please select visit type.</span>
+            </div>
+            <div class="field">
+              <label>Group Size <span class="req">*</span></label>
+              <input type="number" id="regGroupSize" placeholder="e.g. 4" min="1" max="50" />
+              <span class="err-msg" id="groupSizeErr">Enter a number between 1–50.</span>
+            </div>
+          </div>
+
+          <!-- Planned month -->
+          <div class="field">
+            <label>Planned Visit Month <span class="req">*</span></label>
+            <select id="regMonth">
+              <option value="">Select month</option>
+              <option>January</option><option>February</option><option>March</option>
+              <option>April</option><option>May</option><option>June</option>
+              <option>July</option><option>August</option><option>September</option>
+              <option>October</option><option>November</option><option>December</option>
+            </select>
+            <span class="err-msg" id="monthErr">Please select a month.</span>
+          </div>
+
+          <!-- Interests checkboxes -->
+          <div class="field">
+            <label>Interests (select all that apply)</label>
+            <div class="check-group">
+              <label class="check-item"><input type="checkbox" value="Wildlife Safari" name="interest" /> <span>Wildlife Safari</span></label>
+              <label class="check-item"><input type="checkbox" value="Bird Watching" name="interest" /> <span>Bird Watching</span></label>
+              <label class="check-item"><input type="checkbox" value="Nature Trekking" name="interest" /> <span>Nature Trekking / Hiking</span></label>
+              <label class="check-item"><input type="checkbox" value="Photography" name="interest" /> <span>Wildlife Photography</span></label>
+              <label class="check-item"><input type="checkbox" value="Night Safari" name="interest" /> <span>Night Safari / Owl Walk</span></label>
+              <label class="check-item"><input type="checkbox" value="Conservation" name="interest" /> <span>Conservation Activities</span></label>
+            </div>
+          </div>
+
+          <!-- Special note -->
+          <div class="field">
+            <label>Special Requirements <span style="color:var(--text-muted);font-weight:400;text-transform:none;">(optional)</span></label>
+            <textarea id="regNote" placeholder="E.g. wheelchair access, dietary needs, specific species of interest…" rows="2"></textarea>
+          </div>
+
+          <!-- Terms -->
+          <div class="field">
+            <label class="check-item" style="align-items:flex-start;">
+              <input type="checkbox" id="regTerms" style="margin-top:3px;" />
+              <span style="font-size:0.82rem;color:var(--text-mid);">I agree to the <a href="#" style="color:var(--jungle);">Terms & Conditions</a> and consent to receiving wildlife tour updates from Wild India.</span>
+            </label>
+            <span class="err-msg" id="termsErr">You must agree to the terms to continue.</span>
+          </div>
+
+          <!-- Submit -->
+          <button class="reg-submit" id="regSubmitBtn" onclick="handleRegSubmit()">
+            Register My Visit →
+          </button>
+
+        </div><!-- /.field-group -->
+      </div><!-- /#regForm -->
+
+      <!-- Success message -->
+      <div class="reg-success" id="regSuccess">
+        <div class="success-icon">🌿</div>
+        <h3>Registration Confirmed!</h3>
+        <p>Welcome to Wild India. You'll receive an email with permit details and travel guides.</p>
+        <div class="ticket" id="regTicket"></div>
+        <button class="reg-submit" onclick="resetForm()" style="margin-top:1.25rem;max-width:220px;margin-left:auto;margin-right:auto;display:block;">
+          Register Another Visitor
+        </button>
+      </div>
+
+    </div><!-- /.reg-card -->
+  </div><!-- /.register-inner -->
+</section>
+
+<!-- ── REGISTERED VISITORS ───────────────────────────── -->
+<section class="entries-section" id="entriesSection" style="display:none;">
+  <div class="container">
+    <div class="section-tag">Registered Visitors</div>
+    <h2 class="section-title" style="color:var(--forest);">Recent Registrations</h2>
+    <p style="color:var(--text-mid);margin-bottom:0;">These visitors have registered their wildlife journeys with Wild India.</p>
+    <div class="entries-grid" id="entriesGrid"></div>
+  </div>
+</section>
+
+<!-- ── FOOTER ─────────────────────────────────────────── -->
+<footer>
+  <p>© 2024 <strong>Wild India</strong> — Ministry of Tourism, Government of India. Data sourced from Wildlife Institute of India & MoEFCC.</p>
+  <p style="margin-top:0.5rem;">For official information visit <a href="https://wiienvis.nic.in" target="_blank" rel="noopener" style="color:var(--leaf);">wiienvis.nic.in</a></p>
+</footer>
+
+<!-- ── DETAIL MODAL ───────────────────────────────────── -->
+<div class="modal-overlay" id="modalOverlay">
+  <div class="modal">
+    <button class="modal-close" onclick="closeModal()">✕</button>
+    <h2 id="modalName"></h2>
+    <div id="modalContent"></div>
+  </div>
+</div>
+
+<!-- ── JAVASCRIPT ─────────────────────────────────────── -->
+<script>
+/* ════════════════════════════════════════════════════
+   DATA — India's Wildlife Protected Areas
+   ════════════════════════════════════════════════════ */
+const sanctuaries = [
+  { id:1,  name:"Jim Corbett National Park",       state:"Uttarakhand",       type:"National Park",       area:520,   species:"Bengal Tiger, Elephant",            visitors:620000, season:"Nov–Jun", est:1936, desc:"India's oldest national park, known for the highest tiger density." },
+  { id:2,  name:"Kaziranga National Park",          state:"Assam",             type:"National Park",       area:430,   species:"One-horned Rhino, Tiger",            visitors:180000, season:"Nov–Apr", est:1908, desc:"UNESCO World Heritage Site hosting 2/3 of world's one-horned rhinos." },
+  { id:3,  name:"Ranthambore National Park",        state:"Rajasthan",         type:"Tiger Reserve",       area:392,   species:"Bengal Tiger",                       visitors:540000, season:"Oct–Jun", est:1980, desc:"Famous for day-sightings of Bengal tigers amidst ancient ruins." },
+  { id:4,  name:"Kanha National Park",              state:"Madhya Pradesh",    type:"Tiger Reserve",       area:940,   species:"Tiger, Barasingha",                  visitors:230000, season:"Oct–Jun", est:1955, desc:"Inspired Kipling's The Jungle Book; home to the rescued barasingha." },
+  { id:5,  name:"Bandhavgarh National Park",        state:"Madhya Pradesh",    type:"Tiger Reserve",       area:448,   species:"Bengal Tiger, Leopard",              visitors:195000, season:"Oct–Jun", est:1968, desc:"Highest tiger density of any reserve in India." },
+  { id:6,  name:"Sundarbans National Park",         state:"West Bengal",       type:"National Park",       area:1330,  species:"Royal Bengal Tiger, Irrawaddy Dolphin", visitors:120000, season:"Sep–Mar", est:1984, desc:"World's largest mangrove forest; UNESCO World Heritage Site." },
+  { id:7,  name:"Gir National Park",                state:"Gujarat",           type:"National Park",       area:1412,  species:"Asiatic Lion, Leopard",              visitors:740000, season:"Dec–Jun", est:1965, desc:"Only home of the Asiatic lion in the wild." },
+  { id:8,  name:"Periyar Wildlife Sanctuary",       state:"Kerala",            type:"Wildlife Sanctuary",  area:925,   species:"Elephant, Tiger, Gaur",              visitors:500000, season:"Oct–Jun", est:1950, desc:"Famous boat safaris on Periyar Lake surrounded by spice plantations." },
+  { id:9,  name:"Bharatpur Bird Sanctuary",         state:"Rajasthan",         type:"Bird Sanctuary",      area:29,    species:"Siberian Crane, Painted Stork",      visitors:310000, season:"Oct–Feb", est:1956, desc:"UNESCO site; one of the world's finest bird parks, hosting 366 species." },
+  { id:10, name:"Chilika Lake Bird Sanctuary",      state:"Odisha",            type:"Bird Sanctuary",      area:1100,  species:"Flamingo, Irrawaddy Dolphin",        visitors:870000, season:"Nov–Mar", est:1987, desc:"Asia's largest brackish water lagoon and a major migratory birds hub." },
+  { id:11, name:"Bannerghatta National Park",       state:"Karnataka",         type:"National Park",       area:104,   species:"Tiger, Elephant, Sloth Bear",        visitors:430000, season:"Year-round",est:1974, desc:"Close to Bengaluru; has India's first butterfly enclosure." },
+  { id:12, name:"Nagarhole National Park",          state:"Karnataka",         type:"Tiger Reserve",       area:643,   species:"Tiger, Elephant, Dhole",             visitors:180000, season:"Oct–May", est:1988, desc:"Also called Rajiv Gandhi NP; renowned for highest elephant density." },
+  { id:13, name:"Valley of Flowers National Park",  state:"Uttarakhand",       type:"National Park",       area:87,    species:"Snow Leopard, Blue Sheep",           visitors:35000,  season:"Jun–Oct", est:1982, desc:"UNESCO site; subalpine meadows blanketed with wildflowers." },
+  { id:14, name:"Great Himalayan National Park",    state:"Himachal Pradesh",  type:"National Park",       area:754,   species:"Snow Leopard, Western Tragopan",     visitors:15000,  season:"May–Nov", est:1984, desc:"UNESCO World Heritage Site protecting high-altitude biodiversity." },
+  { id:15, name:"Point Calimere Wildlife Sanctuary",state:"Tamil Nadu",        type:"Bird Sanctuary",      area:385,   species:"Greater Flamingo, Blackbuck",        visitors:95000,  season:"Nov–Jan", est:1967, desc:"Critical stop for migratory flamingos on India's east coast." },
+  { id:16, name:"Pench Tiger Reserve",              state:"Madhya Pradesh",    type:"Tiger Reserve",       area:758,   species:"Tiger, Leopard, Wild Dog",           visitors:143000, season:"Oct–Jun", est:1992, desc:"Another inspiration for The Jungle Book, known for relaxed tiger behaviour." },
+  { id:17, name:"Manas National Park",              state:"Assam",             type:"National Park",       area:500,   species:"Golden Langur, Pygmy Hog",           visitors:45000,  season:"Nov–Apr", est:1990, desc:"UNESCO World Heritage & Project Tiger reserve on Bhutan border." },
+  { id:18, name:"Sariska Tiger Reserve",            state:"Rajasthan",         type:"Tiger Reserve",       area:881,   species:"Bengal Tiger, Leopard",              visitors:170000, season:"Oct–Jun", est:1978, desc:"First reserve to successfully relocate tigers; ancient temples within." },
+  { id:19, name:"Keoladeo Ghana Bird Sanctuary",    state:"Rajasthan",         type:"Bird Sanctuary",      area:29,    species:"Painted Stork, Sarus Crane",         visitors:290000, season:"Aug–Mar", est:1956, desc:"Crucial wintering ground for over 230 migratory bird species." },
+  { id:20, name:"Tadoba Andhari Tiger Reserve",     state:"Maharashtra",       type:"Tiger Reserve",       area:1728,  species:"Bengal Tiger, Leopard",              visitors:220000, season:"Feb–Jun", est:1995, desc:"Maharashtra's largest tiger reserve, now one of India's best for tiger sightings." },
+  { id:21, name:"Dandeli Wildlife Sanctuary",       state:"Karnataka",         type:"Wildlife Sanctuary",  area:834,   species:"Black Panther, Tiger, Gaur",         visitors:125000, season:"Oct–May", est:1956, desc:"Known for black panther sightings and adventure river rafting." },
+  { id:22, name:"Pilibhit Tiger Reserve",           state:"Uttar Pradesh",     type:"Tiger Reserve",       area:730,   species:"Bengal Tiger, Swamp Deer",           visitors:68000,  season:"Nov–Jun", est:2014, desc:"Part of the Terai Arc Landscape; rapidly growing tiger population." },
+  { id:23, name:"Simlipal National Park",           state:"Odisha",            type:"National Park",       area:845,   species:"Melanistic Tiger, Elephant",         visitors:72000,  season:"Nov–Jun", est:1994, desc:"Known for extremely rare melanistic (black) tigers." },
+  { id:24, name:"Satpura National Park",            state:"Madhya Pradesh",    type:"National Park",       area:524,   species:"Tiger, Sloth Bear, Gaur",            visitors:55000,  season:"Oct–Jun", est:1981, desc:"India's first walk safaris park; stunning Denwa river gorge." },
+  { id:25, name:"Arignar Anna Zoological Park",     state:"Tamil Nadu",        type:"Wildlife Sanctuary",  area:602,   species:"White Tiger, Indian Rhino",          visitors:2100000,season:"Year-round",est:1855, desc:"Largest zoological park in South Asia by area." },
+];
+
+/* Annual visitor data (domestic + foreign, in lakhs) */
+const visitorData = [
+  { year:"2015", domestic:138.5, foreign:5.2 },
+  { year:"2016", domestic:148.2, foreign:5.8 },
+  { year:"2017", domestic:156.9, foreign:6.3 },
+  { year:"2018", domestic:165.4, foreign:6.9 },
+  { year:"2019", domestic:178.1, foreign:7.4 },
+  { year:"2020", domestic:52.3,  foreign:1.1 },  /* COVID impact */
+  { year:"2021", domestic:74.6,  foreign:0.8 },
+  { year:"2022", domestic:133.7, foreign:3.6 },
+  { year:"2023", domestic:171.2, foreign:6.8 },
+  { year:"2024", domestic:182.4, foreign:7.9 },
+];
+
+/* State data */
+const statesData = [
+  { name:"Madhya Pradesh",   np:11, ws:24, bs:4,  tiger:6, visits:"31 L" },
+  { name:"Rajasthan",        np:5,  ws:27, bs:4,  tiger:4, visits:"28 L" },
+  { name:"Uttarakhand",      np:6,  ws:7,  bs:0,  tiger:3, visits:"22 L" },
+  { name:"Assam",            np:7,  ws:18, bs:1,  tiger:2, visits:"9 L"  },
+  { name:"Karnataka",        np:5,  ws:31, bs:2,  tiger:5, visits:"18 L" },
+  { name:"Kerala",           np:6,  ws:17, bs:0,  tiger:2, visits:"16 L" },
+  { name:"Gujarat",          np:5,  ws:23, bs:4,  tiger:0, visits:"19 L" },
+  { name:"Maharashtra",      np:6,  ws:50, bs:3,  tiger:6, visits:"15 L" },
+  { name:"West Bengal",      np:6,  ws:15, bs:3,  tiger:3, visits:"11 L" },
+  { name:"Odisha",           np:2,  ws:20, bs:4,  tiger:2, visits:"8 L"  },
+  { name:"Uttar Pradesh",    np:2,  ws:25, bs:5,  tiger:4, visits:"14 L" },
+  { name:"Tamil Nadu",       np:5,  ws:30, bs:8,  tiger:5, visits:"20 L" },
+  { name:"Himachal Pradesh", np:5,  ws:32, bs:0,  tiger:0, visits:"5 L"  },
+  { name:"Arunachal Pradesh",np:2,  ws:11, bs:0,  tiger:2, visits:"2 L"  },
+  { name:"Jharkhand",        np:1,  ws:11, bs:2,  tiger:1, visits:"3 L"  },
+  { name:"Telangana",        np:3,  ws:18, bs:2,  tiger:2, visits:"6 L"  },
+];
+
+/* ════════════════════════════════════════════════════
+   RENDER FUNCTIONS
+   ════════════════════════════════════════════════════ */
+
+/* ── Tag renderer ── */
+function typeTag(t) {
+  const cls = t==="National Park"?"tag-national":t==="Bird Sanctuary"?"tag-bird":t==="Tiger Reserve"?"tag-tiger":"tag-sanctuary";
+  return `<span class="tag ${cls}">${t}</span>`;
+}
+
+/* ── Visitor bar ── */
+const maxVisitors = Math.max(...sanctuaries.map(s=>s.visitors));
+function visitorBar(v) {
+  const pct = Math.round((v/maxVisitors)*100);
+  const label = v >= 100000 ? (v/100000).toFixed(1)+" L" : (v/1000).toFixed(0)+" K";
+  return `<div class="visitor-bar"><div class="bar-bg"><div class="bar-fill" style="width:${pct}%"></div></div><span style="font-size:0.75rem;color:var(--text-muted);min-width:42px;text-align:right;">${label}</span></div>`;
+}
+
+/* ── Render table rows ── */
+function renderTable(data) {
+  const tbody = document.getElementById("tableBody");
+  tbody.innerHTML = data.map((s,i) => `
+    <tr onclick="openModal(${s.id})" style="cursor:pointer;">
+      <td style="color:var(--text-muted)">${i+1}</td>
+      <td><strong>${s.name}</strong></td>
+      <td>${s.state}</td>
+      <td>${typeTag(s.type)}</td>
+      <td>${s.area.toLocaleString()}</td>
+      <td style="color:var(--text-mid)">${s.species}</td>
+      <td>${visitorBar(s.visitors)}</td>
+      <td style="font-size:0.82rem;color:var(--text-muted)">${s.season}</td>
+    </tr>`).join("");
+  document.getElementById("resultCount").textContent = `Showing ${data.length} of ${sanctuaries.length} protected areas`;
+}
+
+/* ── Populate state dropdown ── */
+function populateStateFilter() {
+  const states = [...new Set(sanctuaries.map(s=>s.state))].sort();
+  const sel = document.getElementById("stateFilter");
+  states.forEach(st => {
+    const o = document.createElement("option");
+    o.value = st; o.textContent = st;
+    sel.appendChild(o);
+  });
+}
+
+/* ── Filter logic ── */
+let activeType = "all";
+function applyFilters() {
+  const search = document.getElementById("searchInput").value.toLowerCase();
+  const typeF  = document.getElementById("typeFilter").value;
+  const stateF = document.getElementById("stateFilter").value;
+  const filtered = sanctuaries.filter(s => {
+    const matchSearch = s.name.toLowerCase().includes(search) || s.state.toLowerCase().includes(search);
+    const matchType   = (!typeF && activeType === "all") || s.type === typeF || s.type === activeType;
+    const matchState  = !stateF || s.state === stateF;
+    return matchSearch && matchType && matchState;
+  });
+  renderTable(filtered);
+}
+
+/* ── Filter bar buttons ── */
+document.getElementById("filterBar").addEventListener("click", e => {
+  if (!e.target.classList.contains("filter-btn")) return;
+  document.querySelectorAll(".filter-btn").forEach(b=>b.classList.remove("active"));
+  e.target.classList.add("active");
+  activeType = e.target.dataset.filter;
+  document.getElementById("typeFilter").value = "";
+  applyFilters();
+});
+
+document.getElementById("searchInput").addEventListener("input", applyFilters);
+document.getElementById("typeFilter").addEventListener("change", () => { activeType="all"; document.querySelectorAll(".filter-btn").forEach(b=>b.classList.remove("active")); document.querySelector('[data-filter="all"]').classList.add("active"); applyFilters(); });
+document.getElementById("stateFilter").addEventListener("change", applyFilters);
+
+/* ── Render states grid ── */
+function renderStates() {
+  const grid = document.getElementById("statesGrid");
+  grid.innerHTML = statesData.map(st => `
+    <div class="state-card" onclick="filterByState('${st.name}')">
+      <div class="s-name">${st.name}</div>
+      <div class="s-counts">${st.np} National Parks · ${st.ws} Sanctuaries · ${st.bs} Bird Sites</div>
+      <div class="s-visits">~${st.visits} visitors/year</div>
+    </div>`).join("");
+}
+
+function filterByState(stateName) {
+  document.getElementById("stateFilter").value = stateName;
+  activeType = "all";
+  document.querySelectorAll(".filter-btn").forEach(b=>b.classList.remove("active"));
+  document.querySelector('[data-filter="all"]').classList.add("active");
+  applyFilters();
+  document.getElementById("sanctuaries").scrollIntoView({ behavior:"smooth" });
+}
+
+/* ── Render visitor chart ── */
+function renderChart() {
+  const maxVal = Math.max(...visitorData.map(d => d.domestic + d.foreign));
+  const barsEl = document.getElementById("chartBars");
+  const labelsEl = document.getElementById("chartLabels");
+  barsEl.innerHTML = "";
+  labelsEl.innerHTML = "";
+
+  visitorData.forEach(d => {
+    const totalH = 200;
+    const domH   = Math.round((d.domestic / maxVal) * totalH);
+    const forH   = Math.round((d.foreign / maxVal) * totalH);
+    const col = document.createElement("div");
+    col.className = "chart-col";
+    col.innerHTML = `
+      <div style="display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:${totalH}px;gap:2px;width:100%;">
+        <div class="chart-bar foreign"  style="height:${forH}px;width:100%;border-radius:0.3rem 0.3rem 0 0;" title="Foreign: ${d.foreign}L"></div>
+        <div class="chart-bar domestic" style="height:${domH}px;width:100%;border-radius:0;" title="Domestic: ${d.domestic}L"></div>
+      </div>
+      <div class="chart-label">${d.year}</div>
+    `;
+    barsEl.appendChild(col);
+  });
+}
+
+/* ── Modal ── */
+function openModal(id) {
+  const s = sanctuaries.find(x => x.id === id);
+  if (!s) return;
+  document.getElementById("modalName").textContent = s.name;
+  document.getElementById("modalContent").innerHTML = `
+    <div class="modal-detail"><strong>State:</strong> ${s.state}</div>
+    <div class="modal-detail"><strong>Type:</strong> ${typeTag(s.type)}</div>
+    <div class="modal-detail"><strong>Area:</strong> ${s.area.toLocaleString()} sq km</div>
+    <div class="modal-detail"><strong>Established:</strong> ${s.est}</div>
+    <div class="modal-detail"><strong>Key Species:</strong> ${s.species}</div>
+    <div class="modal-detail"><strong>Best Season:</strong> ${s.season}</div>
+    <div class="modal-detail"><strong>Annual Visitors:</strong> ~${(s.visitors/100000).toFixed(1)} lakh</div>
+    <div style="margin-top:1rem;padding:1rem;background:var(--bg-light);border-radius:0.5rem;font-size:0.88rem;color:var(--text-mid);line-height:1.6;">${s.desc}</div>
+  `;
+  document.getElementById("modalOverlay").classList.add("open");
+}
+function closeModal() { document.getElementById("modalOverlay").classList.remove("open"); }
+document.getElementById("modalOverlay").addEventListener("click", e => { if(e.target === e.currentTarget) closeModal(); });
+
+/* ── Counter animation ── */
+function animateCounters() {
+  document.querySelectorAll(".count-up").forEach(el => {
+    const target = +el.dataset.target;
+    let current = 0;
+    const step = Math.ceil(target / 60);
+    const timer = setInterval(() => {
+      current = Math.min(current + step, target);
+      el.textContent = current;
+      if (current >= target) clearInterval(timer);
+    }, 25);
+  });
+}
+
+/* ════════════════════════════════════════════════════
+   CATEGORY CARD DATA
+   ════════════════════════════════════════════════════ */
+
+const nationalParks = [
+  { name:"Jim Corbett National Park",      state:"Uttarakhand",       area:520,   est:1936, species:["Bengal Tiger","Elephant","Leopard"],         visitors:"6.2 L", season:"Nov–Jun", desc:"India's oldest national park; highest tiger density in the country, set in Himalayan foothills.",    unesco:false },
+  { name:"Kaziranga National Park",         state:"Assam",             area:430,   est:1908, species:["One-horned Rhino","Tiger","Wild Buffalo"],    visitors:"1.8 L", season:"Nov–Apr", desc:"UNESCO World Heritage Site; holds two-thirds of the world's one-horned rhinoceros population.",      unesco:true  },
+  { name:"Sundarbans National Park",        state:"West Bengal",       area:1330,  est:1984, species:["Royal Bengal Tiger","Irrawaddy Dolphin"],     visitors:"1.2 L", season:"Sep–Mar", desc:"World's largest mangrove delta shared with Bangladesh; tigers here are expert swimmers.",           unesco:true  },
+  { name:"Gir National Park",               state:"Gujarat",           area:1412,  est:1965, species:["Asiatic Lion","Leopard","Hyena"],             visitors:"7.4 L", season:"Dec–Jun", desc:"The last wild refuge of the Asiatic lion; lion population has grown from 177 to over 600.",          unesco:false },
+  { name:"Kanha National Park",             state:"Madhya Pradesh",    area:940,   est:1955, species:["Tiger","Barasingha","Wild Dog"],              visitors:"2.3 L", season:"Oct–Jun", desc:"Inspiration for Kipling's Jungle Book; home to the rescued barasingha (swamp deer).",               unesco:false },
+  { name:"Bandhavgarh National Park",       state:"Madhya Pradesh",    area:448,   est:1968, species:["Bengal Tiger","Leopard","Sloth Bear"],        visitors:"1.95 L",season:"Oct–Jun", desc:"Highest tiger density per sq km of any reserve in India; ancient caves with Brahmi inscriptions.",  unesco:false },
+  { name:"Valley of Flowers National Park", state:"Uttarakhand",       area:87,    est:1982, species:["Snow Leopard","Blue Sheep","Musk Deer"],      visitors:"35 K",  season:"Jul–Sep", desc:"UNESCO site; a subalpine meadow ablaze with 500+ wildflower species at 3,600 m altitude.",         unesco:true  },
+  { name:"Manas National Park",             state:"Assam",             area:500,   est:1990, species:["Golden Langur","Pygmy Hog","Bengal Tiger"],   visitors:"45 K",  season:"Nov–Apr", desc:"UNESCO World Heritage and Project Tiger reserve on the Bhutan border; rare pygmy hog habitat.",    unesco:true  },
+  { name:"Great Himalayan National Park",   state:"Himachal Pradesh",  area:754,   est:1984, species:["Snow Leopard","Western Tragopan","Musk Deer"],visitors:"15 K",  season:"May–Nov", desc:"UNESCO site protecting high-altitude biodiversity across four river valleys in the Kullu hills.",  unesco:true  },
+  { name:"Simlipal National Park",          state:"Odisha",            area:845,   est:1994, species:["Melanistic Tiger","Elephant","Gaur"],         visitors:"72 K",  season:"Nov–Jun", desc:"One of only two places on Earth with documented melanistic (black) tigers in the wild.",            unesco:false },
+  { name:"Satpura National Park",           state:"Madhya Pradesh",    area:524,   est:1981, species:["Tiger","Sloth Bear","Gaur"],                  visitors:"55 K",  season:"Oct–Jun", desc:"India's first park to allow walk safaris; the Denwa river gorge is a geological marvel.",          unesco:false },
+  { name:"Bannerghatta National Park",      state:"Karnataka",         area:104,   est:1974, species:["Tiger","Elephant","Sloth Bear"],              visitors:"4.3 L", season:"Year-round",desc:"Just 22 km from Bengaluru city; has India's first butterfly enclosure and open zoo safari.",      unesco:false },
+];
+
+const wildlifeSanctuaries = [
+  { name:"Periyar Wildlife Sanctuary",      state:"Kerala",            area:925,   est:1950, species:["Elephant","Tiger","Gaur"],                   visitors:"5 L",   season:"Oct–Jun", desc:"Famous boat safaris on Periyar Lake; over 35 mammal species in the spice-rich Western Ghats.",    featured:"Elephant Capital" },
+  { name:"Dandeli Wildlife Sanctuary",      state:"Karnataka",         area:834,   est:1956, species:["Black Panther","Tiger","Giant Squirrel"],    visitors:"1.25 L",season:"Oct–May", desc:"Known for extremely rare black panther sightings and thrilling white-water rafting on Kali river.", featured:"Black Panther Haven" },
+  { name:"Pilibhit Tiger Reserve",          state:"Uttar Pradesh",     area:730,   est:2014, species:["Bengal Tiger","Swamp Deer","Fishing Cat"],   visitors:"68 K",  season:"Nov–Jun", desc:"Part of the Terai Arc Landscape; one of the fastest-growing tiger populations in India.",        featured:"Rising Tiger Zone" },
+  { name:"Chilla Wildlife Sanctuary",       state:"Uttarakhand",       area:249,   est:1977, species:["Tiger","Elephant","Hog Deer"],               visitors:"85 K",  season:"Nov–Jun", desc:"Extends the Rajaji ecosystem and is a vital corridor for elephant movement into the Shivaliks.",   featured:"Elephant Corridor" },
+  { name:"Bhadra Wildlife Sanctuary",       state:"Karnataka",         area:492,   est:1974, species:["Tiger","Elephant","Dhole"],                  visitors:"60 K",  season:"Oct–May", desc:"Dense shola forests and grasslands sheltering healthy populations of tiger and wild elephant.",     featured:"Shola Forest Gem" },
+  { name:"Melghat Tiger Reserve",           state:"Maharashtra",       area:2768,  est:1974, species:["Tiger","Gaur","Indian Wild Dog"],            visitors:"95 K",  season:"Oct–Jun", desc:"Maharashtra's oldest tiger reserve, home to Korku tribal communities and rugged Satpura terrain.",  featured:"Tribal Wilderness" },
+  { name:"Dibru-Saikhowa Wildlife Sanctuary",state:"Assam",            area:340,   est:1986, species:["Feral Horse","Gangetic Dolphin","Tiger"],    visitors:"22 K",  season:"Nov–Mar", desc:"Unique semi-evergreen forest with feral horses descended from WWII British cavalry mounts.",        featured:"Feral Horse Refuge" },
+  { name:"Namdapha Wildlife Sanctuary",     state:"Arunachal Pradesh", area:1985,  est:1972, species:["Snow Leopard","Tiger","Red Panda","Hoolock"],visitors:"8 K",   season:"Oct–Apr", desc:"One of India's largest sanctuaries; the only place with all four big cats — tiger, leopard, snow leopard and clouded leopard.", featured:"Four Big Cats" },
+];
+
+const birdSanctuaries = [
+  { name:"Bharatpur Bird Sanctuary",        state:"Rajasthan",         area:29,    est:1956, species:["Painted Stork","Sarus Crane","Siberian Duck"],visitors:"3.1 L",season:"Oct–Mar", desc:"UNESCO World Heritage Site; over 366 species recorded including globally threatened Siberian ducks.",  highlight:"366 Species" },
+  { name:"Chilika Lake Bird Sanctuary",     state:"Odisha",            area:1100,  est:1987, species:["Flamingo","Irrawaddy Dolphin","Spotted Eagle"],visitors:"8.7 L",season:"Nov–Mar",desc:"Asia's largest coastal lagoon; over 1 lakh flamingos arrive each winter from Central Asia.",           highlight:"1 Lakh Flamingos" },
+  { name:"Point Calimere Wildlife Sanctuary",state:"Tamil Nadu",       area:385,   est:1967, species:["Greater Flamingo","Blackbuck","Spoonbill"],  visitors:"95 K", season:"Nov–Jan", desc:"Critical stopover on the East Asian–Australasian Flyway; hosts blackbuck alongside migratory birds.", highlight:"Flamingo Stopover" },
+  { name:"Keoladeo Ghana Bird Sanctuary",   state:"Rajasthan",         area:29,    est:1956, species:["Painted Stork","Sarus Crane","Darter"],      visitors:"2.9 L",season:"Aug–Mar", desc:"Once a royal duck-hunting ground, now a premier birding site with 230+ migratory species.",            highlight:"230+ Migratory Species" },
+  { name:"Nal Sarovar Bird Sanctuary",      state:"Gujarat",           area:120,   est:1969, species:["Flamingo","Pelican","Spoonbill","Ibis"],     visitors:"1.4 L",season:"Nov–Feb", desc:"Largest wetland bird sanctuary in Gujarat; spectacular flocks of flamingos and pelicans each winter.", highlight:"Flamingo Flocks" },
+  { name:"Vedanthangal Bird Sanctuary",     state:"Tamil Nadu",        area:0.3,   est:1936, species:["Painted Stork","Night Heron","Spoonbill"],   visitors:"75 K", season:"Nov–Mar", desc:"One of India's oldest bird sanctuaries; a tiny lake that hosts 40,000 nesting water birds each season.", highlight:"40,000 Nesters" },
+  { name:"Manjira Wildlife Sanctuary",      state:"Telangana",         area:19,    est:1978, species:["Gharial","Mugger Crocodile","Painted Stork"],visitors:"40 K", season:"Oct–Mar", desc:"Critical breeding ground for gharial and crocodile along the Manjira river, alongside waterbirds.",     highlight:"Gharial Breeding" },
+  { name:"Kumarakom Bird Sanctuary",        state:"Kerala",            area:14,    est:1990, species:["Darter","Night Heron","Egret","Kingfisher"], visitors:"1.1 L",season:"Oct–Feb", desc:"Peaceful backwater sanctuary on Vembanad Lake; over 90 resident and migratory bird species.",          highlight:"Backwater Birding" },
+];
+
+const tigerReserves = [
+  { name:"Ranthambore Tiger Reserve",       state:"Rajasthan",         area:392,   est:1980, tigers:70,  species:["Bengal Tiger","Leopard","Sloth Bear"],  visitors:"5.4 L",season:"Oct–Jun", desc:"Most photogenic tigers in India; they roam freely around 10th-century Ranthambore Fort ruins." },
+  { name:"Tadoba Andhari Tiger Reserve",    state:"Maharashtra",       area:1728,  est:1995, tigers:88,  species:["Bengal Tiger","Leopard","Wild Dog"],     visitors:"2.2 L",season:"Feb–Jun", desc:"Maharashtra's largest tiger reserve; known for the highest rate of tiger sightings in India." },
+  { name:"Nagarhole Tiger Reserve",         state:"Karnataka",         area:643,   est:1988, tigers:141, species:["Tiger","Elephant","Dhole","Gaur"],      visitors:"1.8 L",season:"Oct–May", desc:"Highest elephant density in Asia; part of the Nilgiri Biosphere Reserve along with Bandipur." },
+  { name:"Pench Tiger Reserve",             state:"Madhya Pradesh",    area:758,   est:1992, tigers:55,  species:["Tiger","Leopard","Wild Dog","Gaur"],    visitors:"1.43 L",season:"Oct–Jun",desc:"Second inspiration for The Jungle Book; tigers here are unusually relaxed and easy to observe." },
+  { name:"Sariska Tiger Reserve",           state:"Rajasthan",         area:881,   est:1978, tigers:26,  species:["Bengal Tiger","Leopard","Hyena"],       visitors:"1.7 L",season:"Oct–Jun", desc:"World's first reserve to successfully relocate tigers; ancient temples sit within the buffer zone." },
+  { name:"Corbett Tiger Reserve",           state:"Uttarakhand",       area:1318,  est:1936, tigers:260, species:["Bengal Tiger","Elephant","Gharial"],    visitors:"6.2 L",season:"Nov–Jun", desc:"India's flagship tiger reserve; the Ramganga river supports one of the densest tiger populations." },
+  { name:"Bandipur Tiger Reserve",          state:"Karnataka",         area:912,   est:1974, tigers:150, species:["Tiger","Elephant","Leopard","Dhole"],   visitors:"2.1 L",season:"Oct–May", desc:"Part of the Nilgiri Biosphere; connected to Nagarhole, Mudumalai and Wayanad sanctuaries." },
+  { name:"Kaziranga Tiger Reserve",         state:"Assam",             area:1173,  est:2006, tigers:118, species:["Tiger","One-horned Rhino","Elephant"],  visitors:"1.8 L",season:"Nov–Apr", desc:"More tigers than any other reserve in Assam; shares territory with world-famous rhino habitat." },
+  { name:"Simlipal Tiger Reserve",          state:"Odisha",            area:2750,  est:1973, tigers:16,  species:["Melanistic Tiger","Elephant","Gaur"],   visitors:"72 K", season:"Nov–Jun", desc:"Home to unique black tigers caused by a rare genetic mutation found nowhere else on Earth." },
+  { name:"Mudumalai Tiger Reserve",         state:"Tamil Nadu",        area:688,   est:2007, tigers:103, species:["Tiger","Elephant","Sloth Bear","Dhole"],visitors:"1.5 L",season:"Oct–Jun", desc:"Part of the Nilgiri Biosphere; a natural bottleneck that elephants use for seasonal migration." },
+];
+
+/* ════════════════════════════════════════════════════
+   RENDER CATEGORY CARDS
+   ════════════════════════════════════════════════════ */
+const INITIAL_SHOW = 6;
+
+function buildNpCard(p) {
+  const chips = p.species.map(s => `<span class="species-chip">${s}</span>`).join("");
+  const unescoBadge = p.unesco ? `<span class="badge-unesco">UNESCO</span>` : "";
+  return `
+    <div class="park-card">
+      <div class="park-card-top">
+        <div class="park-card-icon np-icon">🌳</div>
+        <span class="park-card-est">Est. ${p.est}</span>
+      </div>
+      <div class="park-card-body">
+        <div class="park-card-name">${p.name}${unescoBadge}</div>
+        <div class="park-card-state">📍 ${p.state}</div>
+        <div class="park-card-species">${chips}</div>
+        <p class="park-card-desc">${p.desc}</p>
+        <div class="park-card-meta">
+          <div class="meta-item"><span class="meta-label">Area</span><span class="meta-value green">${p.area.toLocaleString()} sq km</span></div>
+          <div class="meta-item"><span class="meta-label">Annual Visitors</span><span class="meta-value">${p.visitors}</span></div>
+          <div class="meta-item"><span class="meta-label">Best Season</span><span class="meta-value">${p.season}</span></div>
+          <div class="meta-item"><span class="meta-label">Protection Level</span><span class="meta-value green">Highest</span></div>
+        </div>
+      </div>
+    </div>`;
+}
+
+function buildWsCard(p) {
+  const chips = p.species.map(s => `<span class="species-chip">${s}</span>`).join("");
+  return `
+    <div class="park-card">
+      <div class="park-card-top">
+        <div class="park-card-icon ws-icon">🐘</div>
+        <span class="park-card-est">${p.featured}</span>
+      </div>
+      <div class="park-card-body">
+        <div class="park-card-name">${p.name}</div>
+        <div class="park-card-state">📍 ${p.state} &nbsp;·&nbsp; Est. ${p.est}</div>
+        <div class="park-card-species">${chips}</div>
+        <p class="park-card-desc">${p.desc}</p>
+        <div class="park-card-meta">
+          <div class="meta-item"><span class="meta-label">Area</span><span class="meta-value" style="color:#A0522D;">${p.area.toLocaleString()} sq km</span></div>
+          <div class="meta-item"><span class="meta-label">Annual Visitors</span><span class="meta-value">${p.visitors}</span></div>
+          <div class="meta-item"><span class="meta-label">Best Season</span><span class="meta-value">${p.season}</span></div>
+          <div class="meta-item"><span class="meta-label">Status</span><span class="meta-value" style="color:#A0522D;">Protected</span></div>
+        </div>
+      </div>
+    </div>`;
+}
+
+function buildBsCard(p) {
+  const chips = p.species.map(s => `<span class="species-chip">${s}</span>`).join("");
+  return `
+    <div class="park-card">
+      <div class="park-card-top">
+        <div class="park-card-icon bs-icon">🦅</div>
+        <span class="park-card-est" style="background:#E3F2FD;color:#1A6EA8;">${p.highlight}</span>
+      </div>
+      <div class="park-card-body">
+        <div class="park-card-name">${p.name}</div>
+        <div class="park-card-state">📍 ${p.state} &nbsp;·&nbsp; Est. ${p.est}</div>
+        <div class="park-card-species">${chips}</div>
+        <p class="park-card-desc">${p.desc}</p>
+        <div class="park-card-meta">
+          <div class="meta-item"><span class="meta-label">Area</span><span class="meta-value blue">${p.area < 1 ? p.area+" sq km" : p.area.toLocaleString()+" sq km"}</span></div>
+          <div class="meta-item"><span class="meta-label">Annual Visitors</span><span class="meta-value">${p.visitors}</span></div>
+          <div class="meta-item"><span class="meta-label">Best Season</span><span class="meta-value">${p.season}</span></div>
+          <div class="meta-item"><span class="meta-label">Type</span><span class="meta-value blue">Avian Refuge</span></div>
+        </div>
+      </div>
+    </div>`;
+}
+
+function buildTrCard(p) {
+  const chips = p.species.map(s => `<span class="species-chip">${s}</span>`).join("");
+  return `
+    <div class="park-card">
+      <div class="park-card-top">
+        <div class="park-card-icon tr-icon">🐯</div>
+        <span class="park-card-est" style="background:#FFCDD2;color:#7F0000;font-weight:700;">${p.tigers}+ Tigers</span>
+      </div>
+      <div class="park-card-body">
+        <div class="park-card-name">${p.name}</div>
+        <div class="park-card-state">📍 ${p.state} &nbsp;·&nbsp; Est. ${p.est}</div>
+        <div class="park-card-species">${chips}</div>
+        <p class="park-card-desc">${p.desc}</p>
+        <div class="park-card-meta">
+          <div class="meta-item"><span class="meta-label">Total Area</span><span class="meta-value red">${p.area.toLocaleString()} sq km</span></div>
+          <div class="meta-item"><span class="meta-label">Tiger Count</span><span class="meta-value red">${p.tigers}+</span></div>
+          <div class="meta-item"><span class="meta-label">Annual Visitors</span><span class="meta-value">${p.visitors}</span></div>
+          <div class="meta-item"><span class="meta-label">Best Season</span><span class="meta-value">${p.season}</span></div>
+        </div>
+      </div>
+    </div>`;
+}
+
+/* Render a grid with show-more */
+function renderCatGrid(gridId, data, buildFn, toggleId) {
+  const grid = document.getElementById(gridId);
+  const btn  = document.getElementById(toggleId);
+  if (!grid) return;
+  grid.innerHTML = data.map((item, i) => {
+    const card = buildFn(item);
+    /* wrap in a div we can hide/show */
+    if (i >= INITIAL_SHOW) {
+      return `<div class="park-card-wrapper hidden-card" style="display:none;">${card}</div>`;
+    }
+    return `<div class="park-card-wrapper">${card}</div>`;
+  }).join("");
+  /* Hide show-more button if not needed */
+  if (data.length <= INITIAL_SHOW && btn) btn.style.display = "none";
+}
+
+/* Toggle show more / show less */
+const toggleState = { np: false, ws: false, bs: false, tr: false };
+function toggleMore(cat) {
+  const gridMap   = { np:"npGrid", ws:"wsGrid", bs:"bsGrid", tr:"trGrid" };
+  const btnMap    = { np:"npToggle", ws:"wsToggle", bs:"bsToggle", tr:"trToggle" };
+  const labelMore = { np:"Show more national parks ↓", ws:"Show more wildlife sanctuaries ↓", bs:"Show more bird sanctuaries ↓", tr:"Show more tiger reserves ↓" };
+  const labelLess = { np:"Show fewer national parks ↑", ws:"Show fewer wildlife sanctuaries ↑", bs:"Show fewer bird sanctuaries ↑", tr:"Show fewer tiger reserves ↑" };
+
+  toggleState[cat] = !toggleState[cat];
+  const grid = document.getElementById(gridMap[cat]);
+  const btn  = document.getElementById(btnMap[cat]);
+  const hidden = grid.querySelectorAll(".hidden-card");
+  hidden.forEach(el => {
+    el.style.display = toggleState[cat] ? "block" : "none";
+  });
+  if (btn) btn.textContent = toggleState[cat] ? labelLess[cat] : labelMore[cat];
+}
+
+/* ── INIT ── */
+populateStateFilter();
+renderTable(sanctuaries);
+renderStates();
+renderChart();
+setTimeout(animateCounters, 400);
+
+/* ════════════════════════════════════════════════════
+   REGISTRATION FORM — VALIDATION & SUBMISSION
+   ════════════════════════════════════════════════════ */
+
+/* Registered visitors stored in memory */
+const registeredVisitors = [];
+
+/* ── Helpers ── */
+function setError(fieldId, errId, show) {
+  const el  = document.getElementById(fieldId);
+  const err = document.getElementById(errId);
+  if (!el || !err) return;
+  if (show) {
+    el.classList.add("error");
+    err.classList.add("show");
+  } else {
+    el.classList.remove("error");
+    err.classList.remove("show");
+  }
+}
+
+function validateEmail(email) {
+  return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
+}
+
+function validatePhone(phone) {
+  const digits = phone.replace(/\D/g, "");
+  return digits.length >= 10 && digits.length <= 13;
+}
+
+/* ── Validate all fields, return true if form is clean ── */
+function validateForm() {
+  let valid = true;
+
+  const firstName   = document.getElementById("firstName").value.trim();
+  const lastName    = document.getElementById("lastName").value.trim();
+  const email       = document.getElementById("regEmail").value.trim();
+  const phone       = document.getElementById("regPhone").value.trim();
+  const address     = document.getElementById("regAddress").value.trim();
+  const state       = document.getElementById("regState").value;
+  const nationality = document.getElementById("regNationality").value;
+  const destination = document.getElementById("regDestination").value;
+  const visitType   = document.getElementById("regVisitType").value;
+  const groupSize   = document.getElementById("regGroupSize").value;
+  const month       = document.getElementById("regMonth").value;
+  const terms       = document.getElementById("regTerms").checked;
+
+  /* First name */
+  const fnOk = firstName.length >= 2;
+  setError("firstName", "firstNameErr", !fnOk);
+  if (!fnOk) valid = false;
+
+  /* Last name */
+  const lnOk = lastName.length >= 2;
+  setError("lastName", "lastNameErr", !lnOk);
+  if (!lnOk) valid = false;
+
+  /* Email */
+  const emailOk = validateEmail(email);
+  setError("regEmail", "emailErr", !emailOk);
+  if (!emailOk) valid = false;
+
+  /* Phone */
+  const phoneOk = validatePhone(phone);
+  setError("regPhone", "phoneErr", !phoneOk);
+  if (!phoneOk) valid = false;
+
+  /* Address */
+  const addrOk = address.length >= 10;
+  setError("regAddress", "addressErr", !addrOk);
+  if (!addrOk) valid = false;
+
+  /* State */
+  const stateOk = state !== "";
+  setError("regState", "stateResErr", !stateOk);
+  if (!stateOk) valid = false;
+
+  /* Nationality */
+  const natOk = nationality !== "";
+  setError("regNationality", "nationalityErr", !natOk);
+  if (!natOk) valid = false;
+
+  /* Destination */
+  const destOk = destination !== "";
+  setError("regDestination", "destinationErr", !destOk);
+  if (!destOk) valid = false;
+
+  /* Visit type */
+  const vtOk = visitType !== "";
+  setError("regVisitType", "visitTypeErr", !vtOk);
+  if (!vtOk) valid = false;
+
+  /* Group size */
+  const gs = parseInt(groupSize);
+  const gsOk = !isNaN(gs) && gs >= 1 && gs <= 50;
+  setError("regGroupSize", "groupSizeErr", !gsOk);
+  if (!gsOk) valid = false;
+
+  /* Month */
+  const monthOk = month !== "";
+  setError("regMonth", "monthErr", !monthOk);
+  if (!monthOk) valid = false;
+
+  /* Terms */
+  const termsEl  = document.getElementById("regTerms");
+  const termsErr = document.getElementById("termsErr");
+  if (!terms) {
+    termsErr.classList.add("show");
+    valid = false;
+  } else {
+    termsErr.classList.remove("show");
+  }
+
+  return valid;
+}
+
+/* ── Collect interests ── */
+function getInterests() {
+  const boxes = document.querySelectorAll('input[name="interest"]:checked');
+  return Array.from(boxes).map(b => b.value);
+}
+
+/* ── Type badge color ── */
+function visitBadgeStyle(vtype) {
+  const map = {
+    Solo:      "background:#E3F2FD;color:#1A6EA8",
+    Couple:    "background:#FCE4EC;color:#C62828",
+    Family:    "background:#E8F5E9;color:#2D6A4F",
+    Group:     "background:#FFF3E0;color:#A0522D",
+    School:    "background:#F3E5F5;color:#6A1B9A",
+    Corporate: "background:#E8EAF6;color:#283593",
+    Research:  "background:#F1F8E9;color:#33691E",
+  };
+  return map[vtype] || "background:#F5F5F5;color:#555";
+}
+
+/* ── Generate ticket ID ── */
+function genTicketId() {
+  return "WI-" + Math.random().toString(36).substring(2,6).toUpperCase() + "-" + Date.now().toString().slice(-4);
+}
+
+/* ── Render the registered visitors grid ── */
+function renderEntries() {
+  const grid = document.getElementById("entriesGrid");
+  const sec  = document.getElementById("entriesSection");
+  if (registeredVisitors.length === 0) { sec.style.display = "none"; return; }
+  sec.style.display = "block";
+  grid.innerHTML = registeredVisitors.slice().reverse().map(v => `
+    <div class="entry-card">
+      <div class="e-name">${v.firstName} ${v.lastName}</div>
+      <div class="e-info">📍 ${v.state} &nbsp;·&nbsp; ${v.nationality}</div>
+      <div class="e-info">🌿 ${v.destination.split(",")[0]}</div>
+      <div class="e-info">👥 ${v.visitType} · ${v.groupSize} person${v.groupSize>1?"s":""} · ${v.month}</div>
+      <span class="e-badge" style="${visitBadgeStyle(v.visitType)}">${v.visitType}</span>
+      <span style="font-size:0.7rem;color:var(--text-muted);margin-left:6px;">${v.ticketId}</span>
+    </div>`).join("");
+}
+
+/* ── Main submit handler ── */
+function handleRegSubmit() {
+  if (!validateForm()) {
+    /* Scroll to first error */
+    const firstErr = document.querySelector(".field input.error, .field textarea.error, .field select.error");
+    if (firstErr) firstErr.scrollIntoView({ behavior:"smooth", block:"center" });
+    return;
+  }
+
+  /* Disable button, show loading state */
+  const btn = document.getElementById("regSubmitBtn");
+  btn.textContent = "Registering…";
+  btn.disabled = true;
+
+  /* Simulate network delay */
+  setTimeout(() => {
+    const ticketId = genTicketId();
+    const visitor = {
+      ticketId,
+      firstName:   document.getElementById("firstName").value.trim(),
+      lastName:    document.getElementById("lastName").value.trim(),
+      email:       document.getElementById("regEmail").value.trim(),
+      phone:       document.getElementById("regPhone").value.trim(),
+      address:     document.getElementById("regAddress").value.trim(),
+      state:       document.getElementById("regState").value,
+      nationality: document.getElementById("regNationality").value,
+      destination: document.getElementById("regDestination").value,
+      visitType:   document.getElementById("regVisitType").value,
+      groupSize:   parseInt(document.getElementById("regGroupSize").value),
+      month:       document.getElementById("regMonth").value,
+      interests:   getInterests(),
+      note:        document.getElementById("regNote").value.trim(),
+      registeredAt: new Date().toLocaleString("en-IN"),
+    };
+
+    registeredVisitors.push(visitor);
+
+    /* Show success ticket */
+    document.getElementById("regTicket").innerHTML = `
+      <div class="ticket-row"><span class="tk">Ticket ID</span><span class="tv">${visitor.ticketId}</span></div>
+      <div class="ticket-row"><span class="tk">Name</span><span class="tv">${visitor.firstName} ${visitor.lastName}</span></div>
+      <div class="ticket-row"><span class="tk">Destination</span><span class="tv">${visitor.destination.split(",")[0]}</span></div>
+      <div class="ticket-row"><span class="tk">Visit Month</span><span class="tv">${visitor.month}</span></div>
+      <div class="ticket-row"><span class="tk">Group</span><span class="tv">${visitor.visitType} · ${visitor.groupSize} person${visitor.groupSize>1?"s":""}</span></div>
+      <div class="ticket-row"><span class="tk">Email sent to</span><span class="tv">${visitor.email}</span></div>
+    `;
+
+    /* Show success, hide form */
+    document.getElementById("regForm").style.display = "none";
+    document.getElementById("regSuccess").style.display = "block";
+
+    /* Update the entries grid */
+    renderEntries();
+    btn.disabled = false;
+  }, 900);
+}
+
+/* ── Reset form ── */
+function resetForm() {
+  document.getElementById("regForm").style.display = "block";
+  document.getElementById("regSuccess").style.display = "none";
+
+  /* Clear all inputs */
+  ["firstName","lastName","regEmail","regPhone","regAddress","regNote","regGroupSize"].forEach(id => {
+    document.getElementById(id).value = "";
+  });
+  ["regState","regNationality","regDestination","regVisitType","regMonth"].forEach(id => {
+    document.getElementById(id).value = "";
+  });
+  document.querySelectorAll('input[name="interest"]').forEach(cb => cb.checked = false);
+  document.getElementById("regTerms").checked = false;
+
+  /* Clear error states */
+  document.querySelectorAll(".field input, .field textarea, .field select").forEach(el => el.classList.remove("error"));
+  document.querySelectorAll(".err-msg").forEach(el => el.classList.remove("show"));
+
+  const btn = document.getElementById("regSubmitBtn");
+  btn.textContent = "Register My Visit →";
+}
+
+/* ── Live validation on blur (clear error once fixed) ── */
+document.addEventListener("DOMContentLoaded", () => {
+  const liveFields = [
+    { id:"firstName",    errId:"firstNameErr",   check: v => v.trim().length >= 2 },
+    { id:"lastName",     errId:"lastNameErr",    check: v => v.trim().length >= 2 },
+    { id:"regEmail",     errId:"emailErr",       check: v => validateEmail(v.trim()) },
+    { id:"regPhone",     errId:"phoneErr",       check: v => validatePhone(v.trim()) },
+    { id:"regAddress",   errId:"addressErr",     check: v => v.trim().length >= 10 },
+    { id:"regGroupSize", errId:"groupSizeErr",   check: v => { const n=parseInt(v); return !isNaN(n)&&n>=1&&n<=50; } },
+  ];
+  liveFields.forEach(({ id, errId, check }) => {
+    const el = document.getElementById(id);
+    if (!el) return;
+    el.addEventListener("blur", () => setError(id, errId, !check(el.value)));
+    el.addEventListener("input", () => { if (el.classList.contains("error")) setError(id, errId, !check(el.value)); });
+  });
+
+  ["regState","regNationality","regDestination","regVisitType","regMonth"].forEach(id => {
+    const el = document.getElementById(id);
+    if (!el) return;
+    const errMap = { regState:"stateResErr", regNationality:"nationalityErr", regDestination:"destinationErr", regVisitType:"visitTypeErr", regMonth:"monthErr" };
+    el.addEventListener("change", () => setError(id, errMap[id], el.value === ""));
+  });
+});
+</script>
+
+</body>
+</html>
